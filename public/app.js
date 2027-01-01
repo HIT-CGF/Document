@@ -159,7 +159,7 @@ $('#items').onclick=async e=>{
 }
 
 function show(title,body){
- modal.innerHTML=`<div class="dialogHead"><h2>${esc(title)}</h2><button id="close" aria-label="关闭">${icon('close')}</button></div><div class="dialogBody">${body}</div>`
+ modal.innerHTML=`<div class="dialogHead"><h2 title="${esc(title)}">${esc(title)}</h2><button id="close" aria-label="关闭">${icon('close')}</button></div>${body}`
  $('#close').onclick=()=>modal.close()
  if(!modal.open)modal.showModal()
  $('.dialogBody').scrollTop=0
@@ -167,8 +167,8 @@ function show(title,body){
 modal.onclose=()=>modal.replaceChildren()
 function detail(r){
  const url='/api/certs/'+r.id+'/file'
- show(r.title,`${r.mime?`<a class="preview" href="${url}" target="_blank">${r.mime.startsWith('image')?`<img src="${url}" alt="原件">`:(r.hasThumb?`<img alt="PDF 首页" src="/api/certs/${r.id}/thumb">`:'')+'<span>打开 PDF 原件 ↗</span>'}</a>`:''}
- <dl>${Object.keys(labels).slice(1).filter(k=>r[k]).map(k=>`<dt>${fieldLabel(r.type,k)}</dt><dd>${esc(r[k])}</dd>`).join('')}</dl>
+ show(r.title,`<div class="dialogBody">${r.mime?`<a class="preview" href="${url}" target="_blank">${r.mime.startsWith('image')?`<img src="${url}" alt="原件">`:(r.hasThumb?`<img alt="PDF 首页" src="/api/certs/${r.id}/thumb">`:'')+'<span>打开 PDF 原件 ↗</span>'}</a>`:''}
+ <dl>${Object.keys(labels).slice(1).filter(k=>r[k]).map(k=>`<dt>${fieldLabel(r.type,k)}</dt><dd>${esc(r[k])}</dd>`).join('')}</dl></div>
  <footer><button class="danger" id="remove">${icon('trash')}删除</button>${r.mime?`<a href="${url}?download">${icon('download')}下载原件</a>`:''}<button class="primary" id="edit">${icon('edit')}编辑</button></footer>`)
  $('#edit').onclick=()=>edit(r)
  $('#remove').onclick=async()=>{
@@ -177,14 +177,14 @@ function detail(r){
  }
 }
 function edit(r={date:today(),type:$('#type').value||types[0]}){
- show(r.id?'编辑档案':'添加档案',`<form id="editor">
+ show(r.id?'编辑档案':'添加档案',`<form id="editor"><div class="dialogBody">
  <label class="drop wide">${icon('upload')}<strong>${esc(r.filename||'选择或拖入文件原件')}</strong><small>PDF、JPG、PNG、WebP · 最大 20 MB · 可选</small><input type="file" accept=".jpg,.jpeg,.png,.webp,.pdf"></label>
  ${r.mime?'<label class="wide"><input type="checkbox" id="detach"> 移除当前原件</label>':''}
  ${Object.keys(labels).map(k=>{
  const required=['title','date','type'].includes(k)
  return `<label class="${['title','type','issuer','note'].includes(k)?'wide':''}"><span data-key="${k}">${labels[k]}</span>${required?' *':''}
  ${k==='note'?`<textarea name="note" maxlength="3000">${esc(r.note)}</textarea>`:`<input name="${k}" maxlength="255" type="${['date','end'].includes(k)?'date':'text'}" value="${esc(r[k])}" ${required?'required':''} ${presets[k]?`list="l${k}" placeholder="选择或输入"`:''}>${presets[k]?`<datalist id="l${k}">${values(k).map(opt).join('')}</datalist>`:''}`}</label>`}).join('')}
- <footer class="wide"><button type="button" id="cancel">取消</button><button class="primary">保存档案</button></footer></form>`)
+ </div><footer><button type="button" id="cancel">取消</button><button class="primary">保存档案</button></footer></form>`)
  $('#cancel').onclick=()=>modal.close()
  const editor=$('#editor')
  const typeInput=editor.elements.namedItem('type')

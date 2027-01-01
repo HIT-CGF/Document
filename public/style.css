@@ -86,12 +86,13 @@ dialog.glass,#login{background:#f8faffee;padding:27px;color:inherit;width:min(94
 dialog::backdrop{background:#22315145;backdrop-filter:blur(6px)}
 dialog.glass[open]{--inset:clamp(16px,3vw,27px);display:flex;flex-direction:column;overflow:hidden;padding:0}
 .dialogHead{flex:none;justify-content:space-between;gap:12px;padding:16px var(--inset) 12px;border-bottom:1px solid #344d7514}
-.dialogHead h2{min-width:0;max-height:30dvh;overflow:auto;line-height:1.4}
+.dialogHead h2{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-height:1.4}
 #close{flex:none;width:42px;height:42px;padding:0}
 .dialogBody{min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px var(--inset) var(--inset)}
 html:has(#modal[open]){overflow:hidden}
 h2{font-size:21px;overflow-wrap:anywhere}
-#editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#editor{display:flex;flex-direction:column;min-height:0}
+#editor .dialogBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .wide{grid-column:1/-1}
 input,textarea{width:100%;min-width:0;padding:11px;border:1px solid #dbe1ec;border-radius:10px;outline-color:var(--blue);background:#ffffffd9;font-size:15px}
 input[type=checkbox]{width:auto}
@@ -100,7 +101,12 @@ input[type=checkbox]{width:auto}
 .drop{display:grid;justify-items:center;border:1px dashed #8fb6ff;border-radius:14px;background:#eaf1ff;padding:16px;gap:5px;position:relative;overflow-wrap:anywhere}
 .drop input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
 .drop strong,.drop svg{color:var(--blue)}
-footer{gap:8px;justify-content:flex-end;margin-top:12px}
+.dialogBody dl{margin-bottom:0}
+footer{flex:none;gap:8px;justify-content:flex-end;padding:12px var(--inset) 16px;border-top:1px solid #344d7514}
+@media(max-height:450px){
+ .dialogHead,footer{padding-block:7px}
+ .dialogHead h2{-webkit-line-clamp:2;font-size:18px}
+}
 .danger{margin-right:auto}
 .preview{width:100%;background:#e9effa;min-height:90px;color:var(--blue)}
 .preview img{max-width:100%;max-height:38vh}
@@ -134,3 +140,9 @@ aside .foot{padding-top:9px}
 nav button{font-size:14px;padding:9px 10px;gap:9px}
 nav h4{margin:16px 12px 6px}
 @media(max-width:560px){.quickTypes{grid-template-columns:1fr 1fr}}
+
+@media(max-width:360px){
+ footer{padding-inline:8px}
+ footer button,footer a{padding-inline:6px;gap:4px}
+ footer .primary{padding-inline:9px}
+}
