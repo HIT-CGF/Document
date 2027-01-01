@@ -4,18 +4,18 @@
 
 ![Document 档案卡片视图，图中为虚构示例](docs/preview.png)
 
-[下载安装包](https://github.com/HIT-CGF/document/releases/latest/download/document.zip) · [手机界面](docs/mobile.png) · [MIT 许可证](LICENSE)
+[下载安装包](https://github.com/HIT-CGF/Document/releases/latest/download/Document.zip) · [手机界面](docs/mobile.png) · [MIT 许可证](LICENSE)
 
 使用 Node.js 24 自带的 SQLite，无需单独安装数据库。首次启动需要 Docker 能拉取 node:24-alpine，运行时无需外部网站、字体或在线 API。
 
 ## 在绿联 NAS 上安装
 
-项目名和容器名均为 `document`，默认端口为 18626。请勿将新安装包直接覆盖到正在运行的实例。
+Compose 项目名使用小写 `document`，服务名、容器名和安装目录名为 `Document`，默认端口为 18626。请勿将新安装包直接覆盖到正在运行的实例。
 
-1. 在绿联 NAS 安装并启动 Docker 套件。将压缩包解压到独立目录，例如 docker/document。确认该目录直接包含 docker-compose.yaml、server.mjs 和 public 文件夹。不要只上传 YAML。
+1. 在绿联 NAS 安装并启动 Docker 套件。将压缩包解压到独立目录，例如 docker/Document。确认该目录直接包含 docker-compose.yaml、server.mjs 和 public 文件夹。不要只上传 YAML。
 2. 在项目目录创建 `data` 文件夹。默认运行身份为 UID 1000、GID 10。请确保该账号拥有此目录，并能读取程序文件。其他环境可按实际账号修改 Compose 的 `user`。容器启动时会将数据目录权限设为 700。
-3. 在 Docker 的项目管理中新建项目，名称填 document，项目路径选上面的解压目录，使用目录中的 docker-compose.yaml。若需要手动填写配置，将该文件内容完整复制到编辑框。启动项目。
-4. 如果已在 NAS 终端进入上述项目目录，也可以执行 `docker compose up -d`。用 `docker compose ps` 查看运行状态。
+3. 在 Docker 的项目管理中新建项目，项目名称填小写 `document`，项目路径选上面的解压目录，使用目录中的 docker-compose.yaml。若需要手动填写配置，将该文件内容完整复制到编辑框。启动项目。
+4. 如果已在 NAS 终端进入上述项目目录，也可以执行 `docker compose -p document up -d`。用 `docker compose -p document ps` 查看运行状态。
 5. 从局域网打开 `http://NAS局域网IP:18626`。如端口冲突，仅修改配置中 18626:18626 左边的数字，重新部署后按新端口访问。
 6. 公开安装包默认需要登录。如果已启用免登录模式，跳过此步。在绿联文件管理中打开项目目录下的 data/initial-password.txt。复制初始口令，在首次设置页面填写并设置私人密码（8 至 128 位）。完成后初始口令即失效，可删除该文本。若普通账号不能读取，请用有该目录管理权限的账号查看。
 7. 证书可能含有个人信息。请限制项目目录的共享权限。默认 HTTP 仅建议用于可信内网，勿直接转发到公网。容器重启或登录满 24 小时后需要重新登录。

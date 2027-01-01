@@ -1,6 +1,6 @@
 services:
-  document:
-    container_name: document
+  Document:
+    container_name: Document
     image: node:24-alpine
     working_dir: /app
     user: "1000:10"
