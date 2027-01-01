@@ -159,10 +159,10 @@ $('#items').onclick=async e=>{
 }
 
 function show(title,body){
- modal.innerHTML=`<div class="dialogHead"><h2>${esc(title)}</h2><button id="close" aria-label="关闭">${icon('close')}</button></div>`+body
+ modal.innerHTML=`<div class="dialogHead"><h2>${esc(title)}</h2><button id="close" aria-label="关闭">${icon('close')}</button></div><div class="dialogBody">${body}</div>`
  $('#close').onclick=()=>modal.close()
  if(!modal.open)modal.showModal()
- modal.scrollTop=0
+ $('.dialogBody').scrollTop=0
 }
 modal.onclose=()=>modal.replaceChildren()
 function detail(r){
