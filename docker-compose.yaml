@@ -1,0 +1,26 @@
+services:
+  document:
+    container_name: document
+    image: node:24-alpine
+    working_dir: /app
+    user: "1000:10"
+    command: ["sh","-ec","chmod 700 /data && umask 077 && exec node server.mjs"]
+    environment:
+      HOST: 0.0.0.0
+      DATA_DIR: /data
+    ports:
+      - "18626:18626"
+    volumes:
+      - ./server.mjs:/app/server.mjs:ro
+      - ./public:/app/public:ro
+      - ./data:/data
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:18626/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+

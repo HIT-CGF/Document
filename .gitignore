@@ -1,0 +1,13 @@
+/data/
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite*
+*.zip
+*.log
+node_modules/
+.DS_Store
+Thumbs.db
+initial-password.txt
+no-login.txt

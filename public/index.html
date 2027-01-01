@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>document · 个人档案馆</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<section id="login" hidden class="glass">
+<div class="brand"><i data-i="files"></i>document</div><h2></h2>
+<form><p></p><input type="password" name="password" placeholder="登录密码" autocomplete="current-password" required maxlength="128">
+<input type="password" name="next" placeholder="设置新密码（至少 8 位）" minlength="8" maxlength="128" autocomplete="new-password">
+<button class="primary">登录</button></form></section>
+<div id="shell" hidden>
+<aside class="glass">
+<div class="brand"><i data-i="files"></i>document</div>
+<nav></nav>
+<div class="foot"><button id="export"><i data-i="download"></i>导出当前清单</button><button id="logout"><i data-i="exit"></i>退出登录</button></div>
+</aside>
+<main>
+<header><button id="menu"><i data-i="menu"></i></button><label class="search"><i data-i="search"></i><input id="q" type="search" placeholder="搜索档案、相关单位、编号…" aria-label="搜索档案"></label><button id="add" class="primary"><i data-i="plus"></i>添加档案</button></header>
+<div class="title"><h1></h1><span id="total"></span><div id="view"><button title="卡片视图" data-view="grid"><i data-i="grid"></i></button><button title="列表视图" data-view="list"><i data-i="list"></i></button></div></div>
+<div class="filters"><select id="year" aria-label="年份"></select><select id="type" aria-label="类型"></select><select id="level" aria-label="级别"></select><select id="award" aria-label="等次"></select><button id="reset">重置</button><select id="sort" aria-label="排序"><option>最新在前</option><option>最早在前</option><option>最近到期</option></select></div>
+<section id="items"></section>
+</main></div>
+<dialog id="modal" class="glass"></dialog><div id="toast" role="status" hidden></div>
+</body></html>
