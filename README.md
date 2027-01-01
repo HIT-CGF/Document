@@ -1,8 +1,8 @@
-# <img src="public/document.png" width="42" height="42" align="absmiddle" alt=""> document · 个人档案馆
+# <img src="public/document.png" width="42" height="42" align="absmiddle" alt=""> Document · 个人档案馆
 
 在自己的 NAS 上管理证书、聘书、合同和重要文件。支持按年份、类型、级别和等次组合筛选，自动生成 PDF 首页预览。
 
-![document 档案卡片视图，图中为虚构示例](docs/preview.png)
+![Document 档案卡片视图，图中为虚构示例](docs/preview.png)
 
 [下载安装包](https://github.com/HIT-CGF/document/releases/latest/download/document.zip) · [手机界面](docs/mobile.png) · [MIT 许可证](LICENSE)
 
