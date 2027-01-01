@@ -95,6 +95,10 @@ createServer(async(req,res)=>{
  res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'; object-src 'none'; base-uri 'none'")
  try{
   const url=new URL(req.url,'http://localhost'),p=url.pathname,m=req.method
+  if(m==='GET'&&['/document.png','/favicon.ico','/apple-touch-icon.png'].includes(p)){
+   res.setHeader('Cache-Control','public, max-age=86400')
+   return send(readFileSync('public/document.png'),'image/png')
+  }
   if(m==='GET'&&Object.hasOwn(types,p))return send(readFileSync('public/'+types[p][0]),types[p][1]+'; charset=utf-8')
   if(p==='/health')return send({ok:db.prepare('SELECT 1').get()['1']===1})
   if(m!=='GET')check(req.headers['x-archive']==='1','请求来源无效',403)

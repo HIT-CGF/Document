@@ -1,4 +1,4 @@
-# document · 个人档案馆
+# <img src="public/document.png" width="42" height="42" align="absmiddle" alt=""> document · 个人档案馆
 
 在自己的 NAS 上管理证书、聘书、合同和重要文件。支持按年份、类型、级别和等次组合筛选，自动生成 PDF 首页预览。
 

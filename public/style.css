@@ -14,7 +14,7 @@ svg{width:19px;height:19px;stroke-width:1.8;flex:none}
 #shell{display:grid;grid-template-columns:236px minmax(0,1fr);gap:clamp(26px,3.4vw,64px);max-width:1760px;margin:auto;padding:24px 3.4vw 24px 24px}
 aside{display:flex;flex-direction:column;padding:27px 16px 16px;position:sticky;top:24px;height:calc(100vh - 48px);overflow:auto}
 .brand{display:flex;align-items:center;gap:13px;font-size:23px;font-weight:700;letter-spacing:-.6px;padding-left:11px}
-.brand svg{width:42px;height:42px;padding:6px;border-radius:13px;background:linear-gradient(145deg,#609aff,#2653e6);color:white;box-shadow:0 5px 13px #295fe534;stroke-width:1.6}
+.brand img{flex:none;display:block;filter:drop-shadow(0 4px 6px #295fe52b)}
 h4{font-size:12px;letter-spacing:1px;color:var(--muted);margin:31px 13px 10px;font-weight:500}
 aside button{width:100%;justify-content:flex-start;gap:12px;padding:12px 13px;margin:1px 0;color:#3a4962}
 nav span{overflow:hidden;text-overflow:ellipsis}
